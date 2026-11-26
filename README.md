@@ -64,6 +64,10 @@ flowchart LR
 - 体验版二维码有效期至 **2026-12-03**，过期后在小程序后台重新生成
 - 定位为个人健康记录工具，只使用虚构数据，不提供诊断、治疗或用药建议
 
+<img src="miniprogram/docs/体验版二维码.png" alt="小程序体验版二维码" width="280">
+
+> 扫码后如提示无体验权限，请点「申请体验」，管理员在微信「服务通知」中通过后重新扫码。
+
 ```mermaid
 flowchart LR
     MP[微信小程序] -->|wx.cloud.callFunction| CF[微信云开发云函数 api]
