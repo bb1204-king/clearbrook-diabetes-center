@@ -1,0 +1,44 @@
+.login-hero {
+  margin-top: 8rpx;
+}
+
+.agree-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 24rpx;
+}
+
+.checkbox {
+  width: 32rpx;
+  height: 32rpx;
+  border: 2rpx solid #b9c7c1;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+  margin-top: 2rpx;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.checkbox.checked {
+  background: #0f6b5c;
+  border-color: #0f6b5c;
+  position: relative;
+}
+
+.checkbox.checked::after {
+  content: "";
+  position: absolute;
+  left: 9rpx;
+  top: 4rpx;
+  width: 8rpx;
+  height: 15rpx;
+  border-right: 3rpx solid #fff;
+  border-bottom: 3rpx solid #fff;
+  transform: rotate(45deg);
+}
+
+.agree-text {
+  font-size: 24rpx;
+  color: #6c7f78;
+  line-height: 1.6;
+}

@@ -1,0 +1,25 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei UI"
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam sequenceMessageAlign center
+skinparam arrowColor #37474F
+skinparam actorBorderColor #455A64
+skinparam actorBackgroundColor #ECEFF1
+skinparam participantBorderColor #455A64
+skinparam participantBackgroundColor #ECEFF1
+
+actor "患者" as P
+actor "接待员" as R
+actor "认证糖尿病教育师\n（CDE）" as C
+
+P -> R : 1. 预约就诊
+R --> P : 2. 确认预约时间与诊室
+P -> P : 3. 就诊前4天，手动记录血糖与营养数据（纸质）
+P -> C : 4. 就诊时提交纸质记录
+C -> P : 5. 复核数据，询问异常血糖原因
+C -> P : 6. 与患者共同制定血糖管理方案
+C -> P : 7. 提供营养与胰岛素指导
+R -> P : 8. 分配预约状态（到诊／改期／取消）
+@enduml

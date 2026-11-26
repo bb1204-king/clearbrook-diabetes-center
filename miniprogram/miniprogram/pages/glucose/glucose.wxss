@@ -1,0 +1,4 @@
+.list-main {
+  font-size: 38rpx;
+  font-weight: 700;
+}

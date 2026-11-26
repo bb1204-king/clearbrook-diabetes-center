@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e28">
+  <meta name="description" content="Clearbrook 糖尿病中心信息管理系统：患者、预约与血糖照护数据的一体化工作台。">
+  <title>Clearbrook 糖尿病中心</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+  <div id="app">
+    <div class="boot-screen" aria-label="正在加载">
+      <div class="boot-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+          <rect width="48" height="48" rx="14" fill="#103d34"/>
+          <path d="M13 25h7l3.2-8 5.1 15 3.4-7H35" stroke="#f8fbfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p>正在准备 Clearbrook 工作台…</p>
+    </div>
+  </div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <noscript>
+    <div style="padding:40px;font-family:system-ui;text-align:center">
+      此系统需要启用 JavaScript 才能运行。
+    </div>
+  </noscript>
+  <script src="/app.js" defer></script>
+</body>
+</html>

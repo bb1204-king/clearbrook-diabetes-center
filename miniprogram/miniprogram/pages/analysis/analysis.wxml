@@ -1,0 +1,78 @@
+<view class="page">
+  <view class="seg">
+    <view class="seg-item {{days === 7 ? 'active' : ''}}" data-days="7" bindtap="setDays">7 天</view>
+    <view class="seg-item {{days === 30 ? 'active' : ''}}" data-days="30" bindtap="setDays">30 天</view>
+    <view class="seg-item {{days === 90 ? 'active' : ''}}" data-days="90" bindtap="setDays">90 天</view>
+  </view>
+
+  <view wx:if="{{error}}" class="alert mt-24">{{error}}</view>
+  <view wx:if="{{loading}}" class="empty">正在计算趋势…</view>
+
+  <block wx:else>
+    <view class="card mt-24">
+      <view class="row">
+        <text class="h2">血糖分析</text>
+        <text class="small muted">{{start}} 至 {{end}}</text>
+      </view>
+      <view class="kpi-grid mt-16">
+        <view class="kpi">
+          <view class="kpi-value">{{kpis.target_rate}}%</view>
+          <view class="kpi-label">达标率</view>
+        </view>
+        <view class="kpi">
+          <view class="kpi-value">{{kpis.avg_value}}</view>
+          <view class="kpi-label">平均血糖 mmol/L</view>
+        </view>
+        <view class="kpi">
+          <view class="kpi-value">{{kpis.abnormal}}</view>
+          <view class="kpi-label">异常读数</view>
+        </view>
+        <view class="kpi">
+          <view class="kpi-value">{{kpis.total_readings}}</view>
+          <view class="kpi-label">总读数</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="h2">区间构成</view>
+      <view wx:for="{{rangeItems}}" wx:key="label" class="mt-16">
+        <view class="row small">
+          <text>{{item.label}}</text>
+          <text class="muted">{{item.count}} 次 · {{item.percent}}%</text>
+        </view>
+        <view class="bar-track mt-8">
+          <view class="bar-fill" style="width:{{item.percent}}%; background:{{item.color}};"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <text class="h2">每日平均血糖</text>
+        <text class="small muted">mmol/L</text>
+      </view>
+
+      <view wx:if="{{!bars.length}}" class="empty">暂无趋势数据</view>
+
+      <scroll-view wx:else scroll-x enable-flex class="chart-scroll mt-16">
+        <view class="chart">
+          <view wx:for="{{bars}}" wx:key="date" class="bar-col">
+            <view class="bar-area">
+              <view class="bar {{item.tone}}" style="height:{{item.height}}rpx;"></view>
+            </view>
+            <view class="bar-label">{{item.showLabel ? item.label : ''}}</view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="chart-legend mt-16">
+        <view class="row-start gap-8"><view class="dot target"></view><text class="small muted">达标 {{thresholds.low}}–{{thresholds.high}}</text></view>
+        <view class="row-start gap-8"><view class="dot low"></view><text class="small muted">偏低</text></view>
+        <view class="row-start gap-8"><view class="dot high"></view><text class="small muted">偏高</text></view>
+      </view>
+    </view>
+
+    <view class="notice">柱高按 0–15 mmol/L 比例绘制；横轴为日期，可左右滑动。分析仅用于个人记录，不构成医疗建议。</view>
+  </block>
+</view>

@@ -1,0 +1,65 @@
+Clearbrook smoke test → http://127.0.0.1:8000
+
+  PASS  未登录 /api/me 返回空用户
+  PASS  未登录访问患者接口被拒绝
+  PASS  admin 登录
+  PASS  reception 登录
+  PASS  cde01 登录
+  PASS  patient01 登录
+  PASS  CDE 临床仪表盘
+  PASS  接待员运营仪表盘
+  PASS  患者个人仪表盘
+  PASS  接待员不能读取临床读数
+  PASS  CDE 可读取血糖读数
+  PASS  患者可读取本人读数
+  PASS  患者不能读取他人读数
+  PASS  患者不能读取 CDE 名册
+  PASS  管理员读取专业资质
+  PASS  管理员新增 CDE
+  PASS  管理员更新 CDE
+  PASS  重复员工编号被拒绝
+  PASS  管理员删除 CDE
+  PASS  管理员新增中心
+  PASS  管理员新增诊室
+  PASS  管理员更新诊室
+  PASS  管理员新增资源
+  PASS  管理员删除资源
+  PASS  管理员删除诊室
+  PASS  管理员删除中心
+  PASS  创建测试患者
+  PASS  接待员更新患者
+  PASS  患者字段校验
+  PASS  录入血糖读数 #1
+  PASS  录入血糖读数 #2
+  PASS  录入血糖读数 #3
+  PASS  录入血糖读数 #4
+  PASS  录入血糖读数 #5
+  PASS  录入血糖读数 #6
+  PASS  录入血糖读数 #7
+  PASS  重复血糖读数被拒绝
+  PASS  添加异常备注
+  PASS  营养比例校验
+  PASS  创建营养记录
+  PASS  更新营养记录
+  PASS  删除营养记录
+  PASS  录入胰岛素注射 #1
+  PASS  录入胰岛素注射 #2
+  PASS  录入胰岛素注射 #3
+  PASS  录入胰岛素注射 #4
+  PASS  录入胰岛素注射 #5
+  PASS  录入胰岛素注射 #6
+  PASS  每日第 7 次胰岛素被拒绝
+  PASS  添加并发症
+  PASS  重复并发症被拒绝
+  PASS  删除并发症
+  PASS  导出患者共享数据包
+  PASS  创建预约并自动分配诊室
+  PASS  CDE 不能自行创建预约
+  PASS  预约改期
+  PASS  预约取消
+  PASS  已取消预约重新激活（记录到诊）
+  PASS  患者不能删除档案
+  PASS  管理员删除测试患者
+  PASS  删除后患者不可访问
+
+61 passed, 0 failed

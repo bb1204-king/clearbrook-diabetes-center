@@ -1,0 +1,27 @@
+.ratio-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ratio-field {
+  width: 31%;
+}
+
+.macro-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.macro {
+  width: 31%;
+}
+
+.macro-label {
+  font-size: 22rpx;
+  color: #6c7f78;
+  margin-bottom: 8rpx;
+}
+
+.macro-fat { background: #c07a1a; }
+.macro-protein { background: #0f6b5c; }
+.macro-carb { background: #4d7f9a; }

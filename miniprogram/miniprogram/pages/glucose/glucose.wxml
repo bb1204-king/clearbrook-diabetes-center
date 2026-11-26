@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="seg">
+    <view class="seg-item {{days === 7 ? 'active' : ''}}" data-days="7" bindtap="setDays">7 天</view>
+    <view class="seg-item {{days === 30 ? 'active' : ''}}" data-days="30" bindtap="setDays">30 天</view>
+    <view class="seg-item {{days === 90 ? 'active' : ''}}" data-days="90" bindtap="setDays">90 天</view>
+  </view>
+
+  <view wx:if="{{error}}" class="alert mt-24">{{error}}</view>
+
+  <view class="card mt-24">
+    <view class="row">
+      <view>
+        <view class="h2">血糖记录</view>
+        <view class="small muted mt-8">共 {{summary.total}} 条，达标 {{summary.target}} 条，异常 {{summary.abnormal}} 条</view>
+      </view>
+      <text class="link" bindtap="goAnalysis">分析</text>
+    </view>
+    <button class="btn btn-primary mt-24" bindtap="goAdd">记录一条血糖</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在加载…</view>
+  <view wx:elif="{{!readings.length}}" class="empty">这个时间段还没有血糖记录</view>
+
+  <view wx:else class="card">
+    <view wx:for="{{readings}}" wx:key="reading_datetime" class="list-item">
+      <view class="row">
+        <view class="row-start gap-16">
+          <text class="list-main">{{item.value}}</text>
+          <text class="small muted">mmol/L</text>
+        </view>
+        <text class="badge {{item.tone}}">{{item.label}}</text>
+      </view>
+      <view class="list-sub">{{item.time}}</view>
+      <view wx:if="{{item.note}}" class="small mt-8">备注：{{item.note}}</view>
+    </view>
+  </view>
+</view>

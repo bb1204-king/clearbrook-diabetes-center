@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="login-hero">
+    <view class="row-start gap-16">
+      <view class="brand-mark">+</view>
+      <view>
+        <view class="h2">Clearbrook</view>
+        <view class="small muted">HEALTH RECORDS</view>
+      </view>
+    </view>
+    <view class="h1 mt-24">我的健康记录</view>
+    <view class="mt-8 muted">记录血糖、营养与预约，查看个人健康趋势。</view>
+  </view>
+
+  <view class="card">
+    <view class="h2">健康记录登录</view>
+    <view class="small muted mt-8">使用演示账号或中心分配的账号登录</view>
+
+    <view wx:if="{{error}}" class="alert mt-24">{{error}}</view>
+
+    <view class="field mt-24">
+      <text class="label">用户名</text>
+      <input class="input" value="{{username}}" data-field="username" bindinput="onInput" placeholder="patient01" autocapitalize="none" />
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <input class="input" password value="{{password}}" data-field="password" bindinput="onInput" placeholder="请输入密码" />
+    </view>
+
+    <view class="agree-row" bindtap="toggleAgree">
+      <view class="checkbox {{agreed ? 'checked' : ''}}"></view>
+      <view class="agree-text">我已阅读并同意<text class="link" catchtap="goPrivacy">隐私与免责声明</text></view>
+    </view>
+
+    <button class="btn btn-primary" bindtap="submit" disabled="{{loading}}">{{loading ? '登录中…' : '登录'}}</button>
+
+    <view class="row mt-24">
+      <text class="small muted">演示账号：patient01</text>
+      <text class="link" bindtap="fillDemo">一键填入</text>
+    </view>
+  </view>
+
+  <view class="notice">课程演示环境，只使用虚构数据。本工具仅用于个人健康记录，不提供诊断、治疗或用药建议。</view>
+</view>

@@ -1,0 +1,58 @@
+.chart-scroll {
+  width: 100%;
+}
+
+.chart {
+  display: inline-flex;
+  align-items: flex-end;
+  padding-top: 8rpx;
+}
+
+.bar-col {
+  width: 30rpx;
+  margin-right: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.bar-area {
+  height: 170rpx;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar {
+  width: 18rpx;
+  border-radius: 6rpx 6rpx 0 0;
+}
+
+.bar.target { background: #0f6b5c; }
+.bar.low { background: #c07a1a; }
+.bar.high { background: #b7422f; }
+
+.bar-label {
+  width: 60rpx;
+  margin-top: 8rpx;
+  font-size: 18rpx;
+  color: #8a9a94;
+  text-align: center;
+  transform: scale(0.9);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.dot.target { background: #0f6b5c; }
+.dot.low { background: #c07a1a; }
+.dot.high { background: #b7422f; }

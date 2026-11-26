@@ -1,0 +1,18 @@
+.quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.quick {
+  width: 48%;
+  box-sizing: border-box;
+  background: #eef6f2;
+  color: #0f6b5c;
+  border-radius: 16rpx;
+  padding: 26rpx 12rpx;
+  margin-bottom: 16rpx;
+  font-weight: 600;
+  text-align: center;
+  font-size: 27rpx;
+}

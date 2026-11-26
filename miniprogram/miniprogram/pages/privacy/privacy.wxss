@@ -1,0 +1,6 @@
+.para {
+  margin-top: 14rpx;
+  font-size: 27rpx;
+  line-height: 1.75;
+  color: #42534c;
+}

@@ -1,0 +1,126 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei UI"
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam classFontSize 13
+skinparam classAttributeFontSize 12
+skinparam classBorderColor #455A64
+skinparam classBackgroundColor #F7F9FB
+skinparam classHeaderBackgroundColor #E3EEF7
+skinparam arrowColor #37474F
+skinparam packageBorderColor #B0BEC5
+skinparam packageBackgroundColor #FFFFFF
+skinparam linetype ortho
+
+left to right direction
+
+class "患者 Patient" as Patient {
+  {id} 患者ID patientId
+  全名 fullName
+  邮寄地址 mailingAddress
+  电话号码 phoneNumber
+  电子邮箱 email
+  出生日期 birthDate
+  确诊日期 diagnosisDate
+  糖尿病类型 diabetesType
+}
+
+class "血糖读数 GlucoseReading" as GlucoseReading {
+  {id} 患者ID patientId
+  {id} 检测日期时间 readingDateTime
+  血糖值 value
+  备注 note
+}
+
+class "胰岛素注射 InsulinInjection" as InsulinInjection {
+  {id} 注射ID injectionId
+  注射类型 injectionType
+  单位数 units
+}
+
+class "营养记录 NutritionRecord" as NutritionRecord {
+  {id} 记录ID nutritionRecordId
+  日期 date
+  进餐次数 mealCount
+  总热量 totalCalories
+  脂肪比例 fatRatio
+  蛋白质比例 proteinRatio
+  碳水比例 carbRatio
+}
+
+class "并发症 Complication" as Complication {
+  {id} 并发症ID complicationId
+  名称 name
+}
+
+class "患者并发症 PatientComplication" as PatientComplication {
+  发病日期 onsetDate
+  备注 note
+}
+
+class "CDE" as CDE {
+  {id} 员工编号 employeeId
+  姓名 fullName
+  邮寄地址 mailingAddress
+  入职日期 hireDate
+  工作电话 workPhone
+  家庭电话 homePhone
+  工作邮箱 workEmail
+  手机号 mobilePhone
+}
+
+class "专业资质 Credential" as Credential {
+  {id} 资质ID credentialId
+  资质名称 credentialName
+}
+
+class "预约 Appointment" as Appointment {
+  {id} 预约ID appointmentId
+  日期 date
+  时间 time
+  状态 status
+  临床记录 clinicalNote
+}
+
+class "中心 Center" as Center {
+  {id} 中心编号 centerId
+  中心名称 centerName
+  邮寄地址 mailingAddress
+  电话号码 phoneNumber
+  电子邮箱 email
+  中心主任 directorName
+}
+
+class "诊室 Room" as Room {
+  {id} 中心编号 centerId
+  {id} 房间编号 roomNumber
+  教育资源类型 eduResourceType
+  座椅数量 seatCount
+}
+
+class "资源 Resource" as Resource {
+  {id} 属性标签ID assetTagId
+  名称 name
+  购置日期 purchaseDate
+  备注 note
+}
+
+' —— 人员与资质 ——
+CDE "1..*" -- "*" Credential : 拥有资质
+' —— 预约 ——
+Patient "1" -- "*" Appointment : 预约
+CDE "1" -- "*" Appointment : 接诊
+Center "1" -- "*" Appointment : 所属
+Room "1" -- "*" Appointment : 安排于
+' —— 诊疗数据 ——
+Patient "1" *-- "*" GlucoseReading : 检测
+Patient "1" *-- "*" NutritionRecord : 记录
+Patient "1" *-- "*" InsulinInjection : 注射
+InsulinInjection "*" -- "1" GlucoseReading : 对应读数
+Patient "*" -- "*" Complication : 患有
+(Patient, Complication) .. PatientComplication : 发病日期/备注
+' —— 基础设施 ——
+Center "1" *-- "*" Room : 拥有
+Room "0..1" -- "0..*" Resource : 配备
+@enduml

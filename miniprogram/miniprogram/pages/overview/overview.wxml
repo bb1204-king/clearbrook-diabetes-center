@@ -1,0 +1,93 @@
+<view class="page">
+  <view class="row">
+    <view>
+      <view class="small muted">{{greeting}}</view>
+      <view class="h1">{{user.display_name}}</view>
+      <view class="small muted mt-8" wx:if="{{patient}}">{{patient.diabetes_typeLabel}} · {{dateRange}}</view>
+    </view>
+    <view class="brand-mark">+</view>
+  </view>
+
+  <view wx:if="{{error}}" class="alert mt-24">{{error}}</view>
+  <view wx:if="{{loading}}" class="empty">正在加载你的照护数据…</view>
+
+  <block wx:else>
+    <view class="card mt-24">
+      <view class="row">
+        <text class="h2">近 30 天</text>
+        <text class="small muted">目标 3.9–10.0 mmol/L</text>
+      </view>
+      <view class="kpi-grid mt-16">
+        <view class="kpi">
+          <view class="kpi-value">{{kpis.target_rate}}%</view>
+          <view class="kpi-label">达标率</view>
+        </view>
+        <view class="kpi">
+          <view class="kpi-value">{{kpis.avg_value}}</view>
+          <view class="kpi-label">平均血糖 mmol/L</view>
+        </view>
+        <view class="kpi">
+          <view class="kpi-value">{{kpis.abnormal}}</view>
+          <view class="kpi-label">异常读数</view>
+        </view>
+        <view class="kpi">
+          <view class="kpi-value">{{kpis.total_readings}}</view>
+          <view class="kpi-label">总读数</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="h2">区间构成</view>
+      <view wx:for="{{rangeItems}}" wx:key="label" class="mt-16">
+        <view class="row small">
+          <text>{{item.label}}</text>
+          <text class="muted">{{item.count}} 次 · {{item.percent}}%</text>
+        </view>
+        <view class="bar-track mt-8">
+          <view class="bar-fill" style="width:{{item.percent}}%; background:{{item.color}};"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="h2">快捷记录</view>
+      <view class="quick-grid mt-16">
+        <view class="quick" bindtap="goAddGlucose">记录血糖</view>
+        <view class="quick" bindtap="goAnalysis">血糖分析</view>
+        <view class="quick" bindtap="goNutrition">营养记录</view>
+        <view class="quick" bindtap="goInsulin">胰岛素</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{readings.length}}">
+      <view class="row">
+        <text class="h2">最近血糖</text>
+        <text class="link" bindtap="goGlucose">全部</text>
+      </view>
+      <view wx:for="{{readings}}" wx:key="reading_datetime" class="list-item">
+        <view class="row">
+          <text class="list-main">{{item.value}} mmol/L</text>
+          <text class="badge {{item.tone}}">{{item.label}}</text>
+        </view>
+        <view class="list-sub">{{item.time}}</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{appointments.length}}">
+      <view class="row">
+        <text class="h2">近期预约</text>
+        <text class="link" bindtap="goAppointments">全部</text>
+      </view>
+      <view wx:for="{{appointments}}" wx:key="appointment_id" class="list-item">
+        <view class="row">
+          <text class="list-main">{{item.appointment_date}} {{item.appointment_time}}</text>
+          <text class="badge {{item.tone}}">{{item.label}}</text>
+        </view>
+        <view class="list-sub">{{item.center_name}} · {{item.cde_name}} · 诊室 {{item.room_number}}</view>
+      </view>
+    </view>
+
+    <view class="notice mt-16">数据来自 Clearbrook 课程演示环境，仅用于个人健康记录展示，不提供诊断、治疗或用药建议。</view>
+  </block>
+</view>

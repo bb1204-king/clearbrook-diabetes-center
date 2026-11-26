@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+
+# 本地构建产物与运行环境
+dist/
+.env
+*.log
+.venv/
+venv/
+
+# 小程序本机私有配置与依赖
+miniprogram/project.private.config.json
+miniprogram/.miniprogram/
+node_modules/
+miniprogram_npm/
+
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

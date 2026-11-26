@@ -1,0 +1,28 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei UI"
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam sequenceMessageAlign center
+skinparam arrowColor #37474F
+skinparam actorBorderColor #455A64
+skinparam actorBackgroundColor #ECEFF1
+skinparam participantBorderColor #455A64
+skinparam participantBackgroundColor #ECEFF1
+
+actor "患者" as P
+actor "接待员" as R
+actor "认证糖尿病教育师\n（CDE）" as C
+participant "糖尿病管理\n信息系统（数据库）" as S
+actor "其他糖尿病中心" as O
+
+P -> S : 1. 通过App／设备录入血糖、营养、胰岛素数据
+P -> R : 2. 预约就诊
+R -> S : 3. 创建预约、分配诊室、设置状态
+C -> S : 4. 查询患者血糖趋势与历史数据
+S --> C : 5. 返回数据与分析结果
+C -> P : 6. 解读数据、制定血糖管理方案
+C -> S : 7. 录入临床记录、血糖读数、并发症
+P -> S : 8. 查看个人健康记录
+S --> O : 9. 共享患者数据（未来扩展）
+@enduml

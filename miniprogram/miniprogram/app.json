@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/overview/overview",
+    "pages/glucose/glucose",
+    "pages/glucose-add/glucose-add",
+    "pages/analysis/analysis",
+    "pages/nutrition/nutrition",
+    "pages/insulin/insulin",
+    "pages/appointments/appointments",
+    "pages/profile/profile",
+    "pages/privacy/privacy"
+  ],
+  "window": {
+    "navigationBarTitleText": "Clearbrook 健康记录",
+    "navigationBarBackgroundColor": "#0f4d43",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f1e9",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7d8f89",
+    "selectedColor": "#0f6b5c",
+    "backgroundColor": "#fffdf7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/overview/overview",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/glucose/glucose",
+        "text": "血糖"
+      },
+      {
+        "pagePath": "pages/appointments/appointments",
+        "text": "预约"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

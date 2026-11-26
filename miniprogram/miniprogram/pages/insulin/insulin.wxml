@@ -1,0 +1,51 @@
+<view class="page">
+  <view wx:if="{{error}}" class="alert">{{error}}</view>
+
+  <view class="card">
+    <view class="h2">记录胰岛素</view>
+    <view class="small muted mt-8">每条注射必须关联一条血糖读数，每天最多 6 次</view>
+
+    <view wx:if="{{!readings.length}}" class="notice mt-24">
+      最近 7 天没有血糖读数，请先在「血糖」页记录一条血糖。
+    </view>
+
+    <block wx:else>
+      <view class="field mt-24">
+        <text class="label">关联血糖读数</text>
+        <picker mode="selector" range="{{readingLabels}}" value="{{readingIndex}}" bindchange="onReading">
+          <view class="picker-value">{{readingLabels[readingIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="label">注射类型</text>
+        <picker mode="selector" range="{{typeLabels}}" value="{{typeIndex}}" bindchange="onType">
+          <view class="picker-value">{{typeLabels[typeIndex]}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="label">单位数（U）</text>
+        <input class="input" type="digit" value="{{units}}" bindinput="onUnits" placeholder="例如 8" />
+      </view>
+
+      <button class="btn btn-primary" bindtap="submit" disabled="{{saving}}">{{saving ? '保存中…' : '保存注射记录'}}</button>
+    </block>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在加载…</view>
+  <view wx:elif="{{!injections.length}}" class="empty">还没有胰岛素记录</view>
+
+  <view wx:else class="card">
+    <view class="h2">历史记录</view>
+    <view wx:for="{{injections}}" wx:key="injection_id" class="list-item">
+      <view class="row">
+        <text class="list-main">{{item.unitsLabel}} U</text>
+        <text class="badge tone-neutral">{{item.typeLabel}}</text>
+      </view>
+      <view class="list-sub">{{item.timeLabel}} · 关联血糖 {{item.value_mmol}} mmol/L</view>
+    </view>
+  </view>
+
+  <view class="notice mt-16">本工具仅用于记录，不提供用药建议，具体方案请遵循专业人员指导。</view>
+</view>

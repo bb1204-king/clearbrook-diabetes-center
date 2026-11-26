@@ -1,0 +1,7 @@
+{
+  "name": "clearbrook-api-proxy",
+  "version": "1.0.0",
+  "description": "Clearbrook 患者端小程序 API 代理云函数",
+  "main": "index.js",
+  "dependencies": {}
+}

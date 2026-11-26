@@ -1,0 +1,36 @@
+<view class="page">
+  <view wx:if="{{error}}" class="alert">{{error}}</view>
+
+  <view class="card">
+    <view class="h2">记录血糖</view>
+    <view class="small muted mt-8">目标范围 3.9–10.0 mmol/L</view>
+
+    <view class="field mt-24">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onDate">
+        <view class="picker-value">{{date}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">时间</text>
+      <picker mode="time" value="{{time}}" bindchange="onTime">
+        <view class="picker-value">{{time}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">血糖值（mmol/L）</text>
+      <input class="input" type="digit" value="{{value}}" bindinput="onValue" placeholder="例如 8.6" />
+    </view>
+
+    <view class="field">
+      <text class="label">备注（可选）</text>
+      <textarea class="textarea" value="{{note}}" bindinput="onNote" maxlength="500" placeholder="例如 早餐后偏高" />
+    </view>
+
+    <button class="btn btn-primary" bindtap="submit" disabled="{{loading}}">{{loading ? '保存中…' : '保存'}}</button>
+  </view>
+
+  <view class="notice">异常读数可以在备注里写下原因。本工具仅用于个人记录，不提供诊断或治疗建议。</view>
+</view>

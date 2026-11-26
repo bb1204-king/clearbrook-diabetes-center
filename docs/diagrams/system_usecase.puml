@@ -1,0 +1,58 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei UI"
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam roundcorner 10
+skinparam arrowColor #37474F
+skinparam actorBorderColor #455A64
+skinparam actorBackgroundColor #ECEFF1
+skinparam usecaseBorderColor #455A64
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #455A64
+
+left to right direction
+
+actor "认证糖尿病教育师\n（CDE）" as CDE
+actor "接待员" as Receptionist
+actor "患者" as Patient
+actor "系统管理员" as Admin
+
+rectangle "Clearbrook 糖尿病中心信息管理系统" {
+  usecase "维护患者信息" as UC1
+  usecase "维护 CDE 信息" as UC2
+  usecase "安排预约" as UC3
+  usecase "录入血糖读数" as UC4
+  usecase "录入营养记录" as UC5
+  usecase "录入胰岛素注射记录" as UC6
+  usecase "录入并发症" as UC7
+  usecase "维护诊室与资源信息" as UC8
+  usecase "维护中心信息" as UC9
+  usecase "查询与分析血糖数据" as UC10
+  usecase "添加异常读数备注" as UC11
+  usecase "改期或取消预约" as UC12
+}
+
+CDE --> UC1
+CDE --> UC4
+CDE --> UC5
+CDE --> UC6
+CDE --> UC7
+CDE --> UC10
+
+Receptionist --> UC3
+Receptionist --> UC1
+
+Patient --> UC4
+Patient --> UC5
+Patient --> UC6
+Patient --> UC10
+
+Admin --> UC2
+Admin --> UC8
+Admin --> UC9
+Admin --> UC1
+
+UC11 ..> UC4 : <<extend>>\n{读数异常}
+UC12 ..> UC3 : <<extend>>\n{患者改期或取消}
+@enduml

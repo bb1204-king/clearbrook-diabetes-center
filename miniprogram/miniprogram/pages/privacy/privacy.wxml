@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="card">
+    <view class="h2">Clearbrook 健康记录</view>
+    <view class="small muted mt-8">课程演示版 · 更新于 2026-11-26</view>
+  </view>
+
+  <view class="card">
+    <view class="h3">1. 我们处理哪些信息</view>
+    <view class="para">本小程序用于课程演示和个人健康记录展示，处理的信息包括：</view>
+    <view class="para">· 演示账号的用户名和密码；</view>
+    <view class="para">· 你主动录入的血糖、营养、胰岛素记录；</view>
+    <view class="para">· 演示环境中的预约信息。</view>
+    <view class="para">本版本不采集你的微信头像、昵称、手机号，也不使用微信一键登录。</view>
+  </view>
+
+  <view class="card">
+    <view class="h3">2. 信息用途</view>
+    <view class="para">上述信息仅用于课程演示、个人记录展示和趋势查看，不用于广告、营销或向第三方出售。</view>
+  </view>
+
+  <view class="card">
+    <view class="h3">3. 存储与第三方</view>
+    <view class="para">小程序通过微信云开发的云函数访问 Clearbrook 演示 API；演示数据存储在阿里云 SAE / NAS 的演示环境中。</view>
+    <view class="para">演示数据均为虚构数据，不包含真实患者信息。</view>
+  </view>
+
+  <view class="card">
+    <view class="h3">4. 免责声明</view>
+    <view class="para">本工具仅用于个人健康记录，不提供诊断、治疗、处方或用药建议，不能替代医生或其他专业人员的判断。</view>
+    <view class="para">如出现身体不适或紧急情况，请及时联系医疗机构或拨打急救电话。</view>
+  </view>
+
+  <view class="card">
+    <view class="h3">5. 你的权利</view>
+    <view class="para">你可以随时退出登录；如需删除演示记录或账号，请联系课程管理员。演示环境的数据也可能在演示结束后统一重置。</view>
+  </view>
+</view>

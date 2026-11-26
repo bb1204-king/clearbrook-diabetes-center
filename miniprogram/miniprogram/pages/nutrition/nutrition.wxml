@@ -1,0 +1,72 @@
+<view class="page">
+  <view wx:if="{{error}}" class="alert">{{error}}</view>
+
+  <view class="card">
+    <view class="row">
+      <text class="h2">记录营养</text>
+      <text class="badge {{ratioSum === 100 ? 'tone-good' : 'tone-warn'}}">合计 {{ratioSum}}%</text>
+    </view>
+    <view class="small muted mt-8">脂肪 + 蛋白质 + 碳水必须合计 100%</view>
+
+    <view class="field mt-24">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{recordDate}}" bindchange="onDate">
+        <view class="picker-value">{{recordDate}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">进餐次数</text>
+      <input class="input" type="number" value="{{mealCount}}" data-field="mealCount" bindinput="onInput" placeholder="3" />
+    </view>
+
+    <view class="field">
+      <text class="label">总热量（kcal）</text>
+      <input class="input" type="digit" value="{{calories}}" data-field="calories" bindinput="onInput" placeholder="1800" />
+    </view>
+
+    <view class="ratio-row">
+      <view class="ratio-field">
+        <text class="label">脂肪 %</text>
+        <input class="input" type="digit" value="{{fatRatio}}" data-field="fatRatio" bindinput="onInput" />
+      </view>
+      <view class="ratio-field">
+        <text class="label">蛋白质 %</text>
+        <input class="input" type="digit" value="{{proteinRatio}}" data-field="proteinRatio" bindinput="onInput" />
+      </view>
+      <view class="ratio-field">
+        <text class="label">碳水 %</text>
+        <input class="input" type="digit" value="{{carbRatio}}" data-field="carbRatio" bindinput="onInput" />
+      </view>
+    </view>
+
+    <button class="btn btn-primary mt-24" bindtap="submit" disabled="{{saving}}">{{saving ? '保存中…' : '保存营养记录'}}</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在加载…</view>
+  <view wx:elif="{{!records.length}}" class="empty">还没有营养记录</view>
+
+  <view wx:else class="card">
+    <view class="h2">历史记录</view>
+    <view wx:for="{{records}}" wx:key="nutrition_record_id" class="list-item">
+      <view class="row">
+        <text class="list-main">{{item.dateLabel}}</text>
+        <text class="small muted">{{item.meal_count}} 餐 · {{item.caloriesLabel}} kcal</text>
+      </view>
+      <view class="macro-row mt-16">
+        <view class="macro">
+          <view class="macro-label">脂肪 {{item.fat_ratio}}%</view>
+          <view class="bar-track"><view class="bar-fill macro-fat" style="width:{{item.fat_ratio}}%;"></view></view>
+        </view>
+        <view class="macro">
+          <view class="macro-label">蛋白质 {{item.protein_ratio}}%</view>
+          <view class="bar-track"><view class="bar-fill macro-protein" style="width:{{item.protein_ratio}}%;"></view></view>
+        </view>
+        <view class="macro">
+          <view class="macro-label">碳水 {{item.carb_ratio}}%</view>
+          <view class="bar-track"><view class="bar-fill macro-carb" style="width:{{item.carb_ratio}}%;"></view></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

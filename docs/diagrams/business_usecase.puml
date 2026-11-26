@@ -1,0 +1,35 @@
+@startuml
+skinparam defaultFontName "Microsoft YaHei UI"
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 150
+skinparam roundcorner 10
+skinparam arrowColor #37474F
+skinparam actorBorderColor #455A64
+skinparam actorBackgroundColor #ECEFF1
+skinparam usecaseBorderColor #455A64
+skinparam usecaseBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #455A64
+
+actor "患者" as Patient <<业务执行者>>
+
+rectangle "阿尔伯塔省 Clearbrook 糖尿病中心（CDC）" {
+  usecase "预约就诊" as UC1
+  usecase "血糖管理" as UC2
+  usecase "营养与胰岛素指导" as UC3
+  usecase "并发症管理" as UC4
+
+  actor "认证糖尿病教育师\n（CDE）" as CDE <<业务工人>>
+  actor "接待员" as Receptionist <<业务工人>>
+}
+
+Patient --> UC1
+Patient --> UC2
+Patient --> UC3
+Patient --> UC4
+
+Receptionist --> UC1
+CDE --> UC2
+CDE --> UC3
+CDE --> UC4
+@enduml
